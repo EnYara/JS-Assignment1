@@ -1,0 +1,88 @@
+1. What is the difference between forEach and for...of? When would you use each?
+
+-forEach
+
+A method that works only on arrays.
+
+You cannot use break, continue, or return to stop the loop.
+
+Good for simple operations on each element when you don’t need to control the loop flow.
+
+-for...of
+
+A loop that works with any iterable (arrays, strings, maps, sets).
+
+You can use break, continue, and return.
+
+Useful when you need more control over the loop.
+
+- When to use each
+
+Use forEach → when you want to perform an action on every array element without breaking the loop.
+
+Use for...of → when you need flexibility, such as stopping the loop or working with other iterable types.
+
+                   --------------------------------------------------
+2. What is hoisting and what is the Temporal Dead Zone (TDZ)? Explain with examples.
+
+-Hoisting
+
+Hoisting هو إن JavaScript بترفع تعريف المتغيرات والدوال لأعلى السكوب قبل تنفيذ الكود.
+لكن القيم لا يتم رفعها.
+
+-Temporal Dead Zone (TDZ)
+
+هو الوقت اللي المتغير فيه موجود في الذاكرة لكن غير مسموح استخدامه قبل تعريفه.
+تحصل مع let و const.
+
+                   --------------------------------------------------
+3. What are the main differences between == and ===? 
+
+
+-==
+
+Compares according to the value only
+
+-===
+
+Compares according to the value and the type
+
+                   --------------------------------------------------
+4. Explain how try-catch works and why it is important in async operations. 
+
+-How try-catch works:
+
+try runs a block of code.
+If an error happens inside the try block, the code does not crash.
+Instead, JavaScript jumps to the catch block, where you can handle the error safely.
+
+Example:
+
+try {
+  let x = y + 1; // y is not defined → error
+} catch (error) {
+  console.log("An error occurred");
+}
+
+-Why it’s important for async:
+
+When using async/await, errors inside asynchronous code (such as API calls or fetching data) may happen.
+try-catch prevents the whole program from stopping and allows you to handle failed network requests or unexpected issues.
+
+                   --------------------------------------------------
+5. What’s the difference between type conversion and coercion? Provide examples of each.
+
+-Type Conversion 
+
+يعني إن المبرمج هو اللي بيحوّل النوع بنفسه
+
+Number("123")   // 123
+String(40)      // "40"
+
+-Type Coercion 
+
+JavaScript بتحوّل النوع تلقائيًا أثناء العملية
+
+"5" + 2   // "52"  (number → string)
+"5" - 2   // 3     (string → number)
+true + 1  // 2
